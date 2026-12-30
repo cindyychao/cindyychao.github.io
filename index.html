@@ -1,7 +1,349 @@
 <!DOCTYPE html>
-    <html>
-        <body>
-            <h1>Hello World</h1>
-            <p>I'm hosted with GitHub Pages.</p>
-        </body>
-    </html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cindy Chao portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Cindy Chao, a product manager in cross-border banking. Visitors explore an interactive bank domain map, switch markets, look for gaps and trace dependencies, try a system capacity model, then read case studies, work history, skills and contact details. Flat lilac, deep aubergine and yellow. Also: resume site, CV page, product manager portfolio.">
+<meta name="description" content="Cindy Chao is a product manager in Taipei working on cross-border banking, regulatory technology and consumer apps.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --paper:light-dark(#ffffff,#1b0c21);--ink:light-dark(#26102e,#f7ebf7);--soft:light-dark(#5b4463,#cdb4d1);
+  --field:light-dark(#dcb6dc,#4b2556);--line:light-dark(#26102e33,#f7ebf733);
+  --deep:light-dark(#26102e,#100514);--on:#f7ebf7;--onsoft:#cdb4d1;
+  --yellow:#fff15c;--dark:#26102e;
+  --s:#dcb6dc;--v:#c2edf8;--b:#fbcfb3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,4.3vw,54px)}h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+p{max-width:64ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.deep :focus-visible{outline-color:var(--yellow)}
+button{font:inherit;color:inherit;cursor:pointer}
+.band{padding:clamp(48px,6vw,92px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.field{background:var(--field)}.deep{background:var(--deep);color:var(--on)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.two h2+p,.two p+p{margin-top:18px}.meta{margin-bottom:12px;font-weight:600;font-size:15px}
+
+/* top */
+header.band{padding-block:20px clamp(28px,3vw,44px)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;margin-bottom:clamp(28px,4vw,56px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
+nav b{font-size:19px}nav ul{display:flex;gap:clamp(16px,2.4vw,32px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end}
+
+/* map */
+#map.band{padding-block:clamp(22px,2.4vw,34px) clamp(40px,5vw,72px)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;margin-bottom:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 15px;border:1px solid #f7ebf755;border-radius:22px;background:none;font-size:15px;font-weight:500}
+.seg button:hover{border-color:var(--on)}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--dark);border-color:var(--on)}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;margin-bottom:6px}
+.row>span{align-self:center;font-weight:600;font-size:15px}
+.cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.cell{display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-height:62px;padding:9px 11px;border:1px solid transparent;border-radius:5px;text-align:start;color:var(--dark);font-size:15px;font-weight:600;line-height:1.15;transition:background-color .18s,color .18s,border-color .18s}
+.cell small{font-size:13px;font-weight:400}
+.S{background:var(--s)}.V{background:var(--v)}.B{background:var(--b)}
+.P,.N{background:none;color:var(--on);border:1px dashed #f7ebf799}
+.cell.off{background:none;color:#a98db0;border:1px solid #f7ebf722}
+.cell.on{background:var(--yellow);color:var(--dark);border:1px solid var(--yellow)}
+.cell:hover{border:1px solid var(--yellow)}
+#say{margin:0 0 16px;min-height:2.9em;font-size:19px;line-height:1.45;max-width:100ch}
+.note{margin-top:14px;font-size:14px;color:var(--onsoft);max-width:78ch}
+
+/* figures and lists */
+.ctrls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px}.ctrls label{font-weight:600;font-size:15px}.ctrls output{float:inline-end}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+#capsay{margin:6px 0 16px;font-size:21px;font-weight:700;line-height:1.3;min-height:2.6em}
+.yr{display:grid;grid-template-columns:62px minmax(0,1fr) 52px;gap:12px;align-items:center;padding:5px 0;font-size:15px}
+.yr div{position:relative;height:26px;background:light-dark(#f0e4f0,#32183b)}.yr i{position:absolute;inset:0 auto 0 0;background:light-dark(#b985bb,#a86bb0)}
+.yr.full i{background:var(--yellow);outline:2px solid #26102e;outline-offset:-2px}.yr u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.yr b{text-align:end}.mock{margin-top:14px;font-size:14px;color:var(--soft)}
+svg{display:block;width:100%;height:auto}
+.big{font-size:clamp(64px,10vw,136px);line-height:.95;font-weight:700;letter-spacing:-.05em}
+.nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(28px,4vw,52px)}
+.nums p{font-weight:600}.bar{height:26px;margin-top:8px;background:var(--ink)}.bar.a{background:none;border:2px solid var(--ink)}
+.bars{margin-top:18px;font-size:15px;display:grid;gap:10px}
+.after{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,56px);padding-top:24px;border-top:2px solid var(--ink)}
+
+/* experience */
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:10px clamp(24px,5vw,80px);padding:28px 0;border-top:2px solid var(--ink)}
+.job h3{font-size:24px}.job ul{display:grid;gap:10px}.job li{padding-inline-start:20px;position:relative;max-width:70ch}
+.job li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:8px;height:8px;background:var(--field)}
+.job p,.sk dt+dd{color:var(--soft)}h2+.jobs,h2+.sk{margin-top:clamp(24px,3vw,44px)}
+.sk{display:grid;gap:8px}
+.sk div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:8px 20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.sk dt{font-weight:700}.sk dd{display:flex;flex-wrap:wrap;gap:6px}
+.sk span{padding:5px 11px;border-radius:4px;background:var(--field);color:var(--ink);font-size:15px}
+
+/* contact */
+.mail{display:inline-block;margin:22px 0 18px;font-size:clamp(20px,3.6vw,44px);font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;border:1px solid var(--yellow);background:var(--yellow);color:var(--dark);font-weight:600;text-decoration:none}
+.btn.alt{background:none;color:inherit;border-color:currentColor}.btn:hover{text-decoration:underline}
+footer{margin-top:clamp(40px,6vw,80px);padding-top:18px;border-top:1px solid #f7ebf733;font-size:14px;color:var(--onsoft)}
+
+@media(max-width:860px){
+  .intro,.two,.job{grid-template-columns:minmax(0,1fr)}.after{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr);margin-bottom:14px;gap:6px}.cells{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+  .sk div{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  body{font-size:16px}.nums,.ctrls{grid-template-columns:minmax(0,1fr)}nav ul{width:100%;justify-content:space-between;gap:8px}
+  .seg button{padding:0 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band field" id="top"><div class="in">
+  <nav aria-label="Main">
+    <a href="#top"><b>Cindy Chao</b></a>
+    <ul><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+  </nav>
+  <div class="intro">
+    <h1>I build banking products that have to work in more than one country</h1>
+    <p>I'm a product manager in Taipei with 5+ years in product. At Cathay United Bank I launched biometric authentication in Vietnam ahead of the regulatory deadline, and I set the roadmap for a corporate banking platform.</p>
+  </div>
+</div></header>
+
+<main>
+<section class="band deep" id="map" aria-label="Interactive bank domain map"><div class="in">
+  <div class="ctl">
+    <div class="seg" id="ask" role="group" aria-label="Question to ask the map"></div>
+    <div class="seg" id="mk" role="group" aria-label="Market"></div>
+  </div>
+  <p id="say" aria-live="polite"></p>
+  <div id="grid"></div>
+  <p class="note">Pick a question, a market or any box. Everything on it is mock data.</p>
+</div></section>
+
+<section class="band" id="work"><div class="in two">
+  <div>
+    <p class="meta">Cathay United Bank, corporate banking platform</p>
+    <h2>Mapping 100+ features before changing any of them</h2>
+  </div>
+  <div>
+    <p>When a bank works across borders, some systems are shared and others are local, so a change in one place can break something in another. I led the product strategy and roadmap for a platform transformation, and used AI to map how more than 100 features depend on each other.</p>
+    <p>The map above is a mock-up of that way of working. It answers three questions a team should settle first: what is missing, what is doubled up, and what a change will touch.</p>
+    <p class="acts" style="margin-top:26px"><a class="btn" href="https://cindyychao.github.io/domain_map/">Open the full map</a><a class="btn alt" href="https://github.com/cindyychao/domain_map">See the code</a></p>
+  </div>
+</div></section>
+
+<section class="band field"><div class="in two">
+  <figure>
+    <svg viewBox="0 0 560 440" role="img" aria-label="Drawing of a phone checking a customer's face before approving a transfer">
+      <rect width="560" height="440" fill="#26102e"/>
+      <circle cx="430" cy="90" r="190" fill="#3b1c46"/>
+      <path d="M196 440 236 400H392L432 440Z" fill="#160819"/>
+      <rect x="176" y="34" width="214" height="430" rx="30" fill="#0d0310"/>
+      <rect x="170" y="28" width="214" height="430" rx="30" fill="#f7ebf7"/>
+      <rect x="180" y="38" width="194" height="430" rx="22" fill="#c2edf8"/>
+      <rect x="246" y="48" width="62" height="14" rx="7" fill="#0d0310"/>
+      <clipPath id="c"><rect x="180" y="38" width="194" height="402" rx="22"/></clipPath>
+      <g clip-path="url(#c)">
+        <path d="M188 356c6-52 40-66 89-66s83 14 89 66v90H188Z" fill="#26102e"/>
+        <path d="M216 190c0-60 28-86 62-86s62 26 62 86c0 60 6 92 14 112H202c8-20 14-52 14-112Z" fill="#160819"/>
+        <path d="M256 250h42v44c0 14-42 14-42 0Z" fill="#e5a98a"/>
+        <ellipse cx="277" cy="204" rx="45" ry="58" fill="#fbcfb3"/>
+        <path d="M277 142c36 0 49 32 46 70-6-26-22-40-34-52-14 18-36 26-56 34 0-32 14-52 45-52Z" fill="#160819"/>
+        <path d="M253 208q7-6 14 0M289 208q7-6 14 0" stroke="#26102e" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M264 238q13 10 27 0" stroke="#26102e" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="180" y="366" width="194" height="90" fill="#fff15c"/>
+        <text x="277" y="404" text-anchor="middle" font-size="19" font-weight="700" fill="#26102e" font-family="Schibsted Grotesk,system-ui,sans-serif">Face matched</text>
+      </g>
+      <path d="M208 150v-34h34M312 116h34v34M346 250v34h-34M242 284h-34v-34" fill="none" stroke="#fff15c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <g font-family="Schibsted Grotesk,system-ui,sans-serif" font-size="18" fill="#f7ebf7">
+        <path d="M346 200h62" stroke="#f7ebf7" stroke-width="2"/><text x="416" y="206">Customer</text>
+        <path d="M374 398h34" stroke="#f7ebf7" stroke-width="2"/><text x="416" y="404">Decision</text>
+        <path d="M152 134h48" stroke="#f7ebf7" stroke-width="2"/><text x="144" y="140" text-anchor="end">Capture</text>
+      </g>
+    </svg>
+  </figure>
+  <div>
+    <p class="meta">Cathay United Bank, Vietnam</p>
+    <h2>Turning a central bank rule into something customers can use</h2>
+    <p>Vietnam's Circular 17 requires banks to run biometric checks on their customers. I owned the product from concept to production rollout, working between the State Bank of Vietnam and the technical teams.</p>
+    <p>I translated the mandate into customer journeys that also met privacy requirements. The product was certified and delivered ahead of the regulatory deadline.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div>
+    <p class="meta">How I size a core system upgrade</p>
+    <h2>When does today's system run out of room?</h2>
+    <p>I've led systems due diligence for a core banking upgrade. The work starts with how busy the system is now, how fast volume is growing, and how much headroom to keep for peak days.</p>
+    <p>Then the question for senior management gets simple: how many years do we have? Move the sliders to see how quickly the answer changes.</p>
+  </div>
+  <div id="cap">
+    <div class="ctrls">
+      <label for="grow">Yearly growth <output id="growv" for="grow"></output><input type="range" id="grow" min="5" max="60" step="5" value="25"></label>
+      <label for="room">Headroom for peak days <output id="roomv" for="room"></output><input type="range" id="room" min="0" max="40" step="5" value="20"></label>
+    </div>
+    <p id="capsay" role="status"></p>
+    <div id="years"></div>
+    <p class="mock">Mock data for an invented bank. Load is a share of the system's maximum, starting at 40%.</p>
+  </div>
+</div></section>
+
+<section class="band field"><div class="in">
+  <p class="meta">Playsee, consumer social app</p>
+  <h2>More people used it, and they stayed longer</h2>
+  <div class="nums">
+    <div><div class="big">+167%</div><p>monthly active users</p>
+      <div class="bars"><div>Before<div class="bar a" style="width:37.5%"></div></div><div>After<div class="bar" style="width:100%"></div></div></div></div>
+    <div><div class="big">+600%</div><p>session time</p>
+      <div class="bars"><div>Before<div class="bar a" style="width:14.3%"></div></div><div>After<div class="bar" style="width:100%"></div></div></div></div>
+  </div>
+  <div class="after">
+    <p>I ran the full product lifecycle for the app and its web platforms, using behaviour data to find pain points and simplify the interface.</p>
+    <p>I analysed ad performance in SQL and Excel, covering eCPM, fill rate, click-through and viewability, and helped design the content recommendation algorithm.</p>
+    <p>I briefed the C-suite every week and contributed to planning for 5 to 10 year IPO-readiness scenarios.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div>
+    <p class="meta">Personal project, on GitHub</p>
+    <h2>Stablecoin World, one screen for a fast-moving topic</h2>
+    <p>Stablecoin rules differ in every region. This page puts them on one screen, with live supply figures from DefiLlama and short summaries that link to their sources. You can filter by region or topic, or search.</p>
+    <p>It's a single HTML file with no frameworks or build step.</p>
+    <p class="acts" style="margin-top:26px"><a class="btn" href="https://cindyychao.github.io/stablecoin-world/">Open the dashboard</a><a class="btn alt" href="https://github.com/cindyychao/stablecoin-world">See the code</a></p>
+    <p>Smaller JavaScript projects: <a href="https://cindyychao.github.io/quiz-game/">a trivia quiz</a> and <a href="https://cindyychao.github.io/tic-tac-toe/">tic-tac-toe</a>.</p>
+  </div>
+  <figure>
+    <svg viewBox="0 0 600 420" role="img" aria-label="Simplified drawing of the dashboard with its headline figures, filters, story feed and list of the largest coins" font-family="Schibsted Grotesk,system-ui,sans-serif" font-size="17" font-weight="600">
+      <rect width="600" height="420" rx="10" fill="#26102e"/>
+      <circle cx="34" cy="32" r="12" fill="#fff15c"/><rect x="56" y="26" width="120" height="12" rx="3" fill="#f7ebf7"/>
+      <g fill="#4b2556"><rect x="20" y="62" width="131" height="66" rx="6"/><rect x="163" y="62" width="131" height="66" rx="6"/><rect x="306" y="62" width="131" height="66" rx="6"/><rect x="449" y="62" width="131" height="66" rx="6"/></g>
+      <text x="34" y="101" fill="#f7ebf7">Supply</text><text x="177" y="101" fill="#f7ebf7">Share</text><text x="320" y="101" fill="#f7ebf7">Share</text><text x="463" y="101" fill="#f7ebf7">Coins</text>
+      <rect x="20" y="146" width="96" height="34" rx="17" fill="#fff15c"/><text x="68" y="169" text-anchor="middle" fill="#26102e">Region</text>
+      <rect x="126" y="146" width="84" height="34" rx="17" fill="#dcb6dc"/><text x="168" y="169" text-anchor="middle" fill="#26102e">Topic</text>
+      <rect x="220" y="146" width="160" height="34" rx="17" fill="none" stroke="#dcb6dc"/><text x="240" y="169" fill="#dcb6dc">Search</text>
+      <rect x="20" y="198" width="360" height="202" rx="6" fill="#c2edf8"/><text x="38" y="228" fill="#26102e">Top story</text>
+      <circle cx="292" cy="276" r="56" fill="#8fd3e8"/><path d="M236 276h112M292 220c-34 34-34 78 0 112M292 220c34 34 34 78 0 112" stroke="#26102e" stroke-width="3" fill="none"/><circle cx="292" cy="276" r="56" fill="none" stroke="#26102e" stroke-width="3"/>
+      <g fill="#26102e"><rect x="38" y="350" width="300" height="10" rx="2"/><rect x="38" y="370" width="220" height="10" rx="2"/></g>
+      <rect x="398" y="146" width="182" height="254" rx="6" fill="#4b2556"/><text x="416" y="178" fill="#f7ebf7">Largest</text>
+      <g fill="#dcb6dc"><rect x="416" y="206" width="146" height="18"/><rect x="416" y="246" width="74" height="18"/><rect x="416" y="286" width="26" height="18"/><rect x="416" y="326" width="20" height="18"/><rect x="416" y="366" width="14" height="18"/></g>
+    </svg>
+  </figure>
+</div></section>
+
+<section class="band field" id="skills"><div class="in" style="--field:var(--paper)">
+  <h2>What I work with</h2>
+  <dl class="sk" id="sk"></dl>
+</div></section>
+
+<section class="band" id="experience"><div class="in">
+  <h2>Experience</h2>
+  <div class="jobs">
+    <article class="job"><div><h3>Cathay United Bank</h3><p>Overseas Product Manager<br>Sep 2024 to present, Taipei</p></div>
+      <ul><li>Set product strategy and the roadmap for a corporate banking platform transformation.</li><li>Launched Circular 17 biometric authentication in Vietnam, from concept to production.</li><li>Led systems due diligence for a core banking upgrade.</li></ul></article>
+    <article class="job"><div><h3>CyberLink</h3><p>Product Manager<br>Apr 2024 to Sep 2024, Taipei</p></div>
+      <ul><li>Led developers, designers and QA engineers on a digital content creation platform.</li><li>Turned business goals into product specifications and managed delivery against time and budget.</li><li>Defined KPIs for each release and used them to set priorities with senior leadership.</li></ul></article>
+    <article class="job"><div><h3>Playsee</h3><p>Product Manager and Corporate Strategist<br>Jul 2021 to May 2023, Taipei</p></div>
+      <ul><li>Owned the Playsee app, rated 4.5 on Google Play, and its supporting web platforms.</li><li>Built monetization dashboards that shaped ad strategy and placement decisions.</li><li>Ran market-fit analysis, competitive benchmarking and go-to-market planning.</li></ul></article>
+    <article class="job"><div><h3>Pano Education</h3><p>Product Manager<br>Sep 2020 to Apr 2021, Taipei</p></div>
+      <ul><li>Designed the workflows behind a placement program with many corporate partners.</li><li>Managed partners from first contact through negotiation and retention.</li><li>Tracked partner acquisition, placement success and participant satisfaction in dashboards.</li></ul></article>
+    <article class="job"><div><h3>New York University</h3><p>May 2020, New York</p></div>
+      <ul><li>Bachelor of Arts in Economics, with a minor in Business Studies.</li></ul></article>
+  </div>
+</div></section>
+</main>
+
+<section class="band deep" id="contact"><div class="in">
+  <h2>Get in touch</h2>
+  <a class="mail" id="mail" href="mailto:cindychao199823@gmail.com">cindychao199823@gmail.com</a>
+  <div class="acts"><button class="btn" id="copy" type="button">Copy email address</button><a class="btn alt" href="https://github.com/cindyychao">github.com/cindyychao</a></div>
+  <footer>Cindy (Guann-Yu) Chao, Taipei, Taiwan</footer>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// Illustrative data only. One letter per market A to D: S shared, V local vendor, B being built, P planned, N none.
+// Third field: markets where two systems do the same job. Fourth: domains this one relies on.
+const BANDS=[
+ ['Channel',[
+  ['Branch counter','VSVS','',['Customer records','Deposits','Remittances']],
+  ['Web banking','BSVS','A',['Identity check','Deposits','Remittances','Trade finance']],
+  ['Mobile app','BSPB','D',['Identity check','Deposits','Remittances']],
+  ['Partner API','NSNP','',['Access control','Payments processing']]]],
+ ['Service',[
+  ['Onboarding','BSVS','A',['Customer records','Screening','Identity check']],
+  ['Customer records','SSVS','C',['Access control']],
+  ['Identity check','VSPS','',['Customer records']],
+  ['Screening','SSVS','B',['Customer records']],
+  ['Sales tracking','NBNB','',['Customer records']]]],
+ ['Product',[
+  ['Deposits','SSVS','',['Customer records','Finance ledger']],
+  ['Remittances','VSVS','C',['Screening','Payments processing','Foreign exchange']],
+  ['Corporate loans','SSVS','',['Credit limits','Collateral','Finance ledger']],
+  ['Trade finance','VSNS','',['Screening','Credit limits']],
+  ['Foreign exchange','VSPS','',['Credit limits','Finance ledger']],
+  ['Payroll','NBNS','B',['Deposits','Payments processing']]]],
+ ['Operations',[
+  ['Payments processing','VSVS','A',['Finance ledger']],
+  ['Credit limits','SSPS','',['Customer records']],
+  ['Collateral','NSNV','',['Credit limits']],
+  ['Regulatory reports','BSVV','AD',['Data warehouse','Finance ledger']],
+  ['Reconciliation','PSNS','',['Payments processing','Finance ledger']]]],
+ ['Enterprise',[
+  ['Finance ledger','SSVS','',['Access control']],
+  ['Data warehouse','PSNS','',['Finance ledger','Customer records']],
+  ['Access control','SSVS','',[]],
+  ['Staff records','VVVV','',['Access control']]]]];
+const ALL=BANDS.flatMap(b=>b[1]),MK='ABCD';
+const ST={S:'Shared',V:'Local vendor',B:'Being built',P:'Planned',N:'Nothing yet'};
+const ASK=[['impact','What does a change touch?'],['gaps',"What's missing?"],['twice',"What's doubled up?"],['all','Show everything']];
+let ask='impact',m=0,pick='Screening';
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const low=a=>list(a.map(n=>n==='Partner API'?'partner API':n.toLowerCase()));
+const touched=n=>{const seen=new Set([n]),q=[n];while(q.length){const x=q.pop();for(const d of ALL)if(d[3].includes(x)&&!seen.has(d[0])){seen.add(d[0]);q.push(d[0])}}seen.delete(n);return seen};
+const seg=(el,items,cur,f)=>{if(!el.children.length)el.innerHTML=items.map(([k,t])=>`<button type="button" data-k="${k}">${t}</button>`).join('');
+  for(const b of el.children){b.setAttribute('aria-pressed',b.dataset.k==cur);b.onclick=()=>{f(b.dataset.k);draw()}}};
+$('grid').innerHTML=BANDS.map(([t,ds])=>`<div class="row"><span>${t}</span><div class="cells" style="--n:${ds.length}">${ds.map(d=>`<button type="button" class="cell" data-n="${d[0]}">${d[0]}<small></small></button>`).join('')}</div></div>`).join('');
+$('grid').onclick=e=>{const c=e.target.closest('.cell');if(c){pick=c.dataset.n;ask='impact';draw()}};
+function draw(){
+  seg($('ask'),ASK,ask,k=>ask=k);seg($('mk'),[...MK].map((c,i)=>[i,'Market '+c]),m,k=>m=+k);
+  const hit=touched(pick),lit=d=>ask==='all'||(ask==='gaps'?'PN'.includes(d[1][m]):ask==='twice'?d[2].includes(MK[m]):hit.has(d[0])||d[0]===pick);
+  const on=ALL.filter(lit).map(d=>d[0]);
+  for(const c of $('grid').querySelectorAll('.cell')){
+    const d=ALL.find(x=>x[0]===c.dataset.n),s=d[1][m],sel=ask==='impact'&&d[0]===pick;
+    c.className='cell '+(lit(d)?s:'off')+(sel?' on':'');c.setAttribute('aria-pressed',sel);
+    c.lastElementChild.textContent=ask==='twice'&&lit(d)?'Two systems':ST[s]}
+  const M='Market '+MK[m],d=ALL.find(x=>x[0]===pick);
+  $('say').textContent=ask==='impact'
+    ?(hit.size?`Change ${low([pick])} and ${hit.size} other ${hit.size>1?'domains feel':'domain feels'} it: ${low([...hit])}.`:`Nothing else relies on ${low([pick])}, so it can change on its own.`)+(d[3].length?` It relies on ${low(d[3])}.`:'')
+    :ask==='gaps'?(on.length?`${M} has ${on.length} ${on.length>1?'domains':'domain'} with nothing live: ${low(on)}.`:`${M} has something live or being built in every domain.`)
+    :ask==='twice'?(on.length?`${M} runs two systems for ${low(on)}. ${on.length>1?'Those are':'That is'} the first place to look for savings.`:`${M} has no duplicated systems.`)
+    :`${M} at a glance: ${Object.entries(ST).map(([k,t])=>[ALL.filter(x=>x[1][m]===k).length,t]).filter(x=>x[0]).map(([n,t])=>n+' '+t.toLowerCase()).join(', ')}.`;
+}
+draw();
+const SK=[['Product','Roadmaps|Product lifecycle|Go-to-market|User research|Competitive analysis|Agile and Scrum|Spec-driven development'],
+ ['Strategy and operations','Process improvement|Workflow automation|Long-range planning|Regulatory navigation|Executive storytelling|Business reviews'],
+ ['Payments and fintech','Cross-border payments|RegTech and compliance|Core banking|Biometric authentication|eTax and customs|Open banking|Stablecoins'],
+ ['Data','SQL|Python|R|Tableau|Google Analytics|Advanced spreadsheets|KPI design'],
+ ['Tools','Figma|JavaScript|n8n|Jira|Confluence|Notion|Photoshop|Illustrator|Flinto|Canva|Microsoft Office'],
+ ['Languages','English, fluent|Mandarin, native|Taiwanese, native|French, moderate']];
+$('sk').innerHTML=SK.map(([t,x])=>`<div><dt>${t}</dt><dd>${x.split('|').map(s=>`<span>${s}</span>`).join('')}</dd></div>`).join('');
+function cap(){
+  const g=+$('grow').value,h=+$('room').value,lim=100-h,load=y=>40*(1+g/100)**y,ys=[0,1,2,3,4,5,6,7],hit=ys.find(y=>load(y)>lim);
+  $('growv').textContent=g+'%';$('roomv').textContent=h+'%';
+  $('capsay').textContent=hit===undefined?'The system has room for at least seven more years.':hit===1?'The system passes its safe limit within a year, so the upgrade is already urgent.':`The system passes its safe limit in year ${hit}, so an upgrade has to be live by the end of year ${hit-1}.`;
+  $('years').innerHTML=ys.map(y=>{const l=load(y);return `<div class="yr${l>lim?' full':''}"><span>${y?'Year '+y:'Today'}</span><div><i style="width:${Math.min(l,100)}%"></i><u style="left:calc(${lim}% - 2px)"></u></div><b>${l>100?'Full':Math.round(l)+'%'}</b></div>`}).join('')}
+$('grow').oninput=$('room').oninput=cap;cap();
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('mail').textContent);b.textContent='Copied'}catch{b.textContent='Select the address above to copy it'}setTimeout(()=>b.textContent='Copy email address',2500)};
+}
+</script>
+</body>
+</html>
